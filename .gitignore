@@ -3,7 +3,7 @@ __pycache__/
 *.pyo
 dist/
 build/
-*.spec
+/*.spec
 .venv/
 venv/
 build_deb/
@@ -11,5 +11,5 @@ build_rpm/
 *.deb
 *.rpm
 *.exe
-*.ico
+/*.ico
 .pytest_cache/
