@@ -1,0 +1,3 @@
+# Optional runtime enhancements (VibePad runs out-of-the-box with Python 3 + Tkinter,
+# while Pillow unlocks full PNG/JPEG/WEBP clipboard image paste & resizing).
+Pillow>=10.0.0

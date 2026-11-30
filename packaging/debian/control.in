@@ -1,0 +1,14 @@
+Package: vibepad
+Version: @VERSION@
+Section: editors
+Priority: optional
+Architecture: all
+Depends: python3, python3-tk
+Recommends: python3-pil, python3-pil.imagetk, xclip | wl-clipboard, libnotify-bin
+Maintainer: Iqbal Uddin Khan <iqbalsound@yahoo.com>
+Homepage: https://github.com/iqbalsound/vibepad
+Description: Modern sleek text and rich-document editor
+ VibePad 3.0.0 is a lightweight, feature-rich text and rich-document editor
+ featuring multi-tab editing, real-time spell checking, timed notifications
+ for highlighted text, clipboard image and RTF table support, CLI command
+ highlighting, and automatic programming/configuration language detection.

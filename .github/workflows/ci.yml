@@ -1,0 +1,55 @@
+name: CI — Tests & Packaging Validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-lint:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install optional dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile check all Python files
+        run: python -m compileall vibepad.py vibepad_core tests
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  validate-linux-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev rpm lintian
+
+      - name: Build and inspect .DEB package
+        run: |
+          chmod +x build_deb.sh
+          ./build_deb.sh
+          dpkg-deb --info vibepad_*_all.deb
+          dpkg-deb --contents vibepad_*_all.deb
+
+      - name: Build and inspect .RPM package
+        run: |
+          chmod +x build_rpm.sh
+          ./build_rpm.sh
+          rpm -qip vibepad-*-1.noarch.rpm
+          rpm -qlp vibepad-*-1.noarch.rpm

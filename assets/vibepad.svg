@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="squircleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252a40"/>
+      <stop offset="55%" stop-color="#191c2c"/>
+      <stop offset="100%" stop-color="#11131f"/>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#2ac3de"/>
+    </linearGradient>
+    <linearGradient id="vStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dcfff"/>
+      <stop offset="50%" stop-color="#7aa2f7"/>
+      <stop offset="100%" stop-color="#bb9af7"/>
+    </linearGradient>
+    <linearGradient id="pillAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9ece6a"/>
+      <stop offset="100%" stop-color="#73daca"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Squircle Base -->
+  <rect x="14" y="14" width="228" height="228" rx="58" ry="58"
+        fill="url(#squircleBg)" stroke="url(#borderGlow)" stroke-width="6"/>
+
+  <!-- Subtle Inner Glass Highlight -->
+  <rect x="24" y="24" width="208" height="208" rx="48" ry="48"
+        fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="2"/>
+
+  <!-- Floating Rounded Document Card -->
+  <rect x="52" y="46" width="152" height="164" rx="30" ry="30"
+        fill="#292e44" fill-opacity="0.72"/>
+
+  <!-- Subtle Top Editor Header Dots -->
+  <circle cx="76" cy="68" r="5" fill="#f7768e" fill-opacity="0.85"/>
+  <circle cx="93" cy="68" r="5" fill="#e0af68" fill-opacity="0.85"/>
+  <circle cx="110" cy="68" r="5" fill="#9ece6a" fill-opacity="0.85"/>
+
+  <!-- Rounded V Monogram -->
+  <path d="M84 94 L128 164 L172 94"
+        fill="none" stroke="url(#vStroke)" stroke-width="22"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Modern Cursor / Status Pill -->
+  <rect x="104" y="182" width="48" height="12" rx="6" ry="6" fill="url(#pillAccent)"/>
+</svg>

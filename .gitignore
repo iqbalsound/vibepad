@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+*.spec
+.venv/
+venv/
+build_deb/
+build_rpm/
+*.deb
+*.rpm
+*.exe
+*.ico
+.pytest_cache/
